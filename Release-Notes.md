@@ -1,3 +1,6 @@
+# Latest
+[See release notes by tag](https://github.com/RxDave/Qactive/releases)
+
 # 1.0.2.0
 * Separated TCP dependencies into a new project (deployed as a NuGet package): Qactive.Providers.Tcp
 * Some small refactoring, bug fixes and improvements.
