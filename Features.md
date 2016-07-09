@@ -1,5 +1,3 @@
-# Features
-
 * Works immediately with pre-built transport providers.
   * TCP with binary serialization is provided by the optional Qactive.Providers.Tcp package on NuGet.
   * Extensible so that any kind of custom transport and/or serialization mechanism can be used.
