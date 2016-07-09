@@ -4,6 +4,8 @@ Qactive provides the static `Qactive.QactiveTraceSources` class, which offers [T
 ### "Qactive"
 Notifies when subscribing, unsubscribing, sending notifications, receiving notifications and iterating/invoking/subscribing via duplex callbacks. 
 
+The TCP provider also uses it to trace starting and stopping (services), connecting and disconnecting (clients).
+
 Includes message details, data objects and errors. It's available client-side and server-side. Semantic logging is used to ensure that correlating the flow of data across the wire is easy. In a future build, Qactive will include a semantic parser as well.
 
 Default level: **Information**
