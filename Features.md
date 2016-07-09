@@ -20,3 +20,4 @@
   * May opt-in on client for full duplex communication of all local members; automatic for `IObservable<T>` closures.
   * Duplex communication automatically supports iterator blocks.
 * Designed with extensibility in mind; e.g., supports custom Qbservable service providers, protocols and sinks.
+* Extensive [[tracing|TraceSources]] for logging and diagnostics.
