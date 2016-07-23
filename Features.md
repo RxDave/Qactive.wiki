@@ -1,15 +1,19 @@
+* Targets .NET 4.0, .NET 4.5.2 and .NET 4.6.1.
+  * A portable version of the core library (without a provider implementation) is also available.
 * Works immediately with pre-built transport providers.
-  * TCP with binary serialization is provided by the optional Qactive.Providers.Tcp package on NuGet.
-  * Extensible so that any kind of custom transport can be used, although it's not trivial. The serialization mechanism can also be overridden, and it's surprisingly difficult to get right as well. It generally requires an expression visitor to rewrite compiler-generated methods and closures, and object references must be preserved. For this reason, I recommend using the built-in providers and serialization support.
-* Simple server factory methods for hosting a Qbservable service.
+  * TCP with binary serialization is provided by the optional [Qactive.Providers.Tcp](https://www.nuget.org/packages/Qactive.Providers.Tcp) package on NuGet.
+  * WebSocket with C# script serialization and/or binary serialization is coming soon!
+  * Extensible so that any kind of custom transport can be used; however, it's not trivial to implement due to Qactive's special features, such as duplex communication, subscription argument support and security mechanisms. For this reason, I recommend using the built-in providers.
+* Simple server factory methods for hosting an `IQbservable<T>` service.
   * Supports hosting any `IObservable<T>` query as a service (_hot_ or _cold_).
-  * Supports hosting any `IQbservable<T>` query as a service.
+  * Supports hosting any `IQbservable<T>` query as a service, where you implement an `IQbservableProvider` entirely yourself; however, this is not trivial, so I recommend using the `IObservable<T>` host instead.
+* Expression tree visitors may be supplied on the server, giving you an easy opportunity to validate and rewrite incoming queries before Qactive executes them. This should almost entirely avoid the need for custom `IQbservableProvider` implementations.
 * Simple client factory methods for acquiring a Qbservable service.
-  * You must only specify the end point address and the expected return type.  The result is an `IQbservable<T>` that you can query and `Subscribe`.
+  * You must only specify the end point address and the expected return type. The result is an `IQbservable<T>` that you can query and `Subscribe`.
   * All Qbservable Rx operators are supported.
-* Automatically serialized Expression trees.
+* Automatically serialized Expression trees, anonymous methods and types.
   * Dynamic expressions and debug info expressions are not supported.  All other types of expressions are supported.
-* Automatically serialized anonymous types.
+  * Extensible so that any kind of custom serialization mechanism can be used; however, it's not trivial to implement since it probably requires an expression visitor to rewrite compiler-generated methods and closures, and object references must be preserved. For this reason, I recommend using the built-in serialization.
 * Immediate evaluation of local members and closures (optional; default behavior)
   * Compiler-generated methods are executed locally and replaced with their return values before the expression is transmitted to the server.  This includes iterator blocks, which are serialized as `List<T>`.
   * Evaluation assumes that local methods are never executed for their side-effects.  Actions (void-returning methods) cause an exception.  Do not depend upon the order in which members are invoked.
