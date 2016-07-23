@@ -1,6 +1,6 @@
 * Works immediately with pre-built transport providers.
   * TCP with binary serialization is provided by the optional Qactive.Providers.Tcp package on NuGet.
-  * Extensible so that any kind of custom transport can be used. The serialization mechanism can also be overridden, but it's surprisingly difficult to get right, probably requiring a visitor to rewrite compiler-generated methods and closures, and to preserve object references.
+  * Extensible so that any kind of custom transport can be used, although it's not trivial. The serialization mechanism can also be overridden, and it's surprisingly difficult to get right as well. It generally requires an expression visitor to rewrite compiler-generated methods and closures, and object references must be preserved.
 * Simple server factory methods for hosting a Qbservable service.
   * Supports hosting any `IObservable<T>` query as a service (_hot_ or _cold_).
   * Supports hosting any `IQbservable<T>` query as a service.
