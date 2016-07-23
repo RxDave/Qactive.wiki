@@ -6,7 +6,7 @@
   * Extensible so that any kind of custom transport can be used; however, it's not trivial to implement due to Qactive's special features, such as duplex communication, subscription argument support and security mechanisms. For this reason, I recommend using the built-in providers.
 * Extensive [[tracing|TraceSources]] for logging and diagnostics.
 * Simple methods (factory or extension) for hosting an `IQbservable<T>` service.
-  * Supports hosting any `IObservable<T>` query as a service (_hot_ or _cold_).
+  * Supports hosting any `IObservable<T>` query as an `IQbservable<T>` service (_hot_ or _cold_).
   * Supports hosting any `IQbservable<T>` query as a service, where you implement an `IQbservableProvider` entirely yourself; however, this is not trivial, so I recommend using the `IObservable<T>` host instead.
 * Expression tree visitors may be supplied on the server, giving you an easy opportunity to validate and rewrite incoming queries before Qactive executes them. This should almost entirely avoid the need for custom `IQbservableProvider` implementations.
 * Simple "DataContext"-like object for acquiring a reference to an `IQbservable<T>` service from a client.
